@@ -1,0 +1,38 @@
+API Endpoints
+Health
+GET /health
+
+Response:
+
+{
+  "status": "healthy"
+}
+
+Analytics
+GET /analytics
+
+Returns your entire analytics JSON.
+
+
+Prediction
+POST /predict
+
+Request:
+
+{
+  "text": "I was charged twice on my credit card and support refused to help."
+}
+
+Response:
+
+{
+  "category": "credit_card",
+  "confidence": 0.92,
+  "sentiment": "Negative",
+  "sentiment_score": -0.73
+}
+
+Word Cloud Images
+GET /assets/main_wordcloud.png
+GET /assets/credit_card_wordcloud.png
+

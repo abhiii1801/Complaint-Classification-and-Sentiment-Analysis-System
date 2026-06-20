@@ -1,0 +1,542 @@
+{
+  "project_summary": {
+    "title": "Complaint Classification & Sentiment Analysis",
+    "dataset_size": 162411,
+    "categories": 5,
+    "best_model": "Logistic Regression",
+    "accuracy": 87.01
+  },
+  "model_info": {
+    "algorithm": "Logistic Regression",
+    "vectorizer": "TF-IDF",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 20000,
+    "dataset_split": "80/20",
+    "training_samples": 129928,
+    "testing_samples": 32483
+  },
+  "dataset_summary": {
+    "dataset_size": 162411,
+    "num_categories": 5
+  },
+  "category_distribution": {
+    "class_distribution": [
+      {
+        "label": "credit_reporting",
+        "count": 91172
+      },
+      {
+        "label": "debt_collection",
+        "count": 23148
+      },
+      {
+        "label": "mortgages_and_loans",
+        "count": 18990
+      },
+      {
+        "label": "credit_card",
+        "count": 15566
+      },
+      {
+        "label": "retail_banking",
+        "count": 13535
+      }
+    ]
+  },
+  "model_metrics": {
+    "accuracy": 0.8701,
+    "precision": 0.8788,
+    "recall": 0.8701,
+    "f1_score": 0.8726
+  },
+  "classification_report": {
+    "credit_card": {
+      "precision": 0.74,
+      "recall": 0.83,
+      "f1": 0.78
+    },
+    "credit_reporting": {
+      "precision": 0.96,
+      "recall": 0.88,
+      "f1": 0.92
+    },
+    "debt_collection": {
+      "precision": 0.75,
+      "recall": 0.84,
+      "f1": 0.79
+    },
+    "mortgages_and_loans": {
+      "precision": 0.8,
+      "recall": 0.88,
+      "f1": 0.84
+    },
+    "retail_banking": {
+      "precision": 0.84,
+      "recall": 0.89,
+      "f1": 0.87
+    }
+  },
+  "sentiment_summary": {
+    "negative": 26.3,
+    "neutral": 39.2,
+    "positive": 34.5
+  },
+  "sentiment_by_category": {
+    "credit_card": {
+      "negative": 26.6,
+      "neutral": 38.2,
+      "positive": 35.2
+    },
+    "credit_reporting": {
+      "negative": 27.9,
+      "neutral": 38.4,
+      "positive": 33.7
+    },
+    "debt_collection": {
+      "negative": 21.8,
+      "neutral": 39.5,
+      "positive": 38.7
+    },
+    "mortgages_and_loans": {
+      "negative": 26.0,
+      "neutral": 40.3,
+      "positive": 33.7
+    },
+    "retail_banking": {
+      "negative": 23.2,
+      "neutral": 43.8,
+      "positive": 33.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "credit_card",
+      "credit_reporting",
+      "debt_collection",
+      "mortgages_and_loans",
+      "retail_banking"
+    ],
+    "matrix": [
+      [
+        2590,
+        125,
+        98,
+        57,
+        243
+      ],
+      [
+        515,
+        16042,
+        1046,
+        548,
+        84
+      ],
+      [
+        127,
+        385,
+        3887,
+        182,
+        49
+      ],
+      [
+        84,
+        176,
+        134,
+        3329,
+        75
+      ],
+      [
+        199,
+        16,
+        23,
+        54,
+        2415
+      ]
+    ]
+  },
+  "important_features": {
+    "credit_card": [
+      "card",
+      "credit card",
+      "credit",
+      "bank",
+      "account",
+      "payment",
+      "charge",
+      "called",
+      "time",
+      "told"
+    ],
+    "credit_reporting": [
+      "credit",
+      "report",
+      "account",
+      "credit report",
+      "information",
+      "reporting",
+      "bureau",
+      "item",
+      "remove",
+      "dispute"
+    ],
+    "debt_collection": [
+      "debt",
+      "collection",
+      "credit",
+      "account",
+      "company",
+      "report",
+      "credit report",
+      "letter",
+      "received",
+      "owe"
+    ],
+    "mortgages_and_loans": [
+      "loan",
+      "payment",
+      "mortgage",
+      "month",
+      "time",
+      "told",
+      "company",
+      "pay",
+      "paid",
+      "called"
+    ],
+    "retail_banking": [
+      "bank",
+      "account",
+      "money",
+      "fund",
+      "pnc",
+      "transaction",
+      "checking",
+      "check",
+      "deposit",
+      "told"
+    ]
+  },
+  "top_tfidf_words": {
+    "credit_card": [
+      {
+        "word": "card",
+        "rank": 1
+      },
+      {
+        "word": "credit card",
+        "rank": 2
+      },
+      {
+        "word": "credit",
+        "rank": 3
+      },
+      {
+        "word": "bank",
+        "rank": 4
+      },
+      {
+        "word": "account",
+        "rank": 5
+      },
+      {
+        "word": "payment",
+        "rank": 6
+      },
+      {
+        "word": "charge",
+        "rank": 7
+      },
+      {
+        "word": "called",
+        "rank": 8
+      },
+      {
+        "word": "time",
+        "rank": 9
+      },
+      {
+        "word": "told",
+        "rank": 10
+      },
+      {
+        "word": "received",
+        "rank": 11
+      },
+      {
+        "word": "customer",
+        "rank": 12
+      },
+      {
+        "word": "late",
+        "rank": 13
+      },
+      {
+        "word": "balance",
+        "rank": 14
+      },
+      {
+        "word": "fee",
+        "rank": 15
+      }
+    ],
+    "credit_reporting": [
+      {
+        "word": "credit",
+        "rank": 1
+      },
+      {
+        "word": "report",
+        "rank": 2
+      },
+      {
+        "word": "account",
+        "rank": 3
+      },
+      {
+        "word": "credit report",
+        "rank": 4
+      },
+      {
+        "word": "information",
+        "rank": 5
+      },
+      {
+        "word": "reporting",
+        "rank": 6
+      },
+      {
+        "word": "bureau",
+        "rank": 7
+      },
+      {
+        "word": "item",
+        "rank": 8
+      },
+      {
+        "word": "remove",
+        "rank": 9
+      },
+      {
+        "word": "dispute",
+        "rank": 10
+      },
+      {
+        "word": "identity",
+        "rank": 11
+      },
+      {
+        "word": "inquiry",
+        "rank": 12
+      },
+      {
+        "word": "day",
+        "rank": 13
+      },
+      {
+        "word": "fraudulent",
+        "rank": 14
+      },
+      {
+        "word": "theft",
+        "rank": 15
+      }
+    ],
+    "debt_collection": [
+      {
+        "word": "debt",
+        "rank": 1
+      },
+      {
+        "word": "collection",
+        "rank": 2
+      },
+      {
+        "word": "credit",
+        "rank": 3
+      },
+      {
+        "word": "account",
+        "rank": 4
+      },
+      {
+        "word": "company",
+        "rank": 5
+      },
+      {
+        "word": "report",
+        "rank": 6
+      },
+      {
+        "word": "credit report",
+        "rank": 7
+      },
+      {
+        "word": "letter",
+        "rank": 8
+      },
+      {
+        "word": "received",
+        "rank": 9
+      },
+      {
+        "word": "owe",
+        "rank": 10
+      },
+      {
+        "word": "information",
+        "rank": 11
+      },
+      {
+        "word": "time",
+        "rank": 12
+      },
+      {
+        "word": "collect",
+        "rank": 13
+      },
+      {
+        "word": "agency",
+        "rank": 14
+      },
+      {
+        "word": "sent",
+        "rank": 15
+      }
+    ],
+    "mortgages_and_loans": [
+      {
+        "word": "loan",
+        "rank": 1
+      },
+      {
+        "word": "payment",
+        "rank": 2
+      },
+      {
+        "word": "mortgage",
+        "rank": 3
+      },
+      {
+        "word": "month",
+        "rank": 4
+      },
+      {
+        "word": "time",
+        "rank": 5
+      },
+      {
+        "word": "told",
+        "rank": 6
+      },
+      {
+        "word": "company",
+        "rank": 7
+      },
+      {
+        "word": "pay",
+        "rank": 8
+      },
+      {
+        "word": "paid",
+        "rank": 9
+      },
+      {
+        "word": "called",
+        "rank": 10
+      },
+      {
+        "word": "home",
+        "rank": 11
+      },
+      {
+        "word": "received",
+        "rank": 12
+      },
+      {
+        "word": "bank",
+        "rank": 13
+      },
+      {
+        "word": "escrow",
+        "rank": 14
+      },
+      {
+        "word": "day",
+        "rank": 15
+      }
+    ],
+    "retail_banking": [
+      {
+        "word": "bank",
+        "rank": 1
+      },
+      {
+        "word": "account",
+        "rank": 2
+      },
+      {
+        "word": "money",
+        "rank": 3
+      },
+      {
+        "word": "fund",
+        "rank": 4
+      },
+      {
+        "word": "pnc",
+        "rank": 5
+      },
+      {
+        "word": "transaction",
+        "rank": 6
+      },
+      {
+        "word": "checking",
+        "rank": 7
+      },
+      {
+        "word": "check",
+        "rank": 8
+      },
+      {
+        "word": "deposit",
+        "rank": 9
+      },
+      {
+        "word": "told",
+        "rank": 10
+      },
+      {
+        "word": "transfer",
+        "rank": 11
+      },
+      {
+        "word": "checking account",
+        "rank": 12
+      },
+      {
+        "word": "paypal",
+        "rank": 13
+      },
+      {
+        "word": "day",
+        "rank": 14
+      },
+      {
+        "word": "called",
+        "rank": 15
+      }
+    ]
+  },
+  "wordclouds": {
+    "credit_card": "/assets/credit_card_wordcloud.png",
+    "credit_reporting": "/assets/credit_reporting_wordcloud.png",
+    "debt_collection": "/assets/debt_collection_wordcloud.png",
+    "mortgages_and_loans": "/assets/mortgages_and_loans_wordcloud.png",
+    "retail_banking": "/assets/retail_banking_wordcloud.png",
+    "main": "/assets/main_wordcloud.png"
+  }
+}
