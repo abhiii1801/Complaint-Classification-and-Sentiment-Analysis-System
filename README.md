@@ -69,175 +69,167 @@ After preprocessing and filtering:
 - Credit Card
 - Retail Banking
 
+# 🧠 NLP Pipeline
 
-## NLP Pipeline
+> An end-to-end pipeline for classifying financial complaints and analyzing their sentiment — built with classical NLP techniques and served via a modern web stack.
 
-The following workflow was implemented inside Jupyter Notebook.
+---
+
+## 📦 Pipeline Overview
 
 ### 1. Data Loading
 
-- Loaded complaint narratives
-- Removed missing values
-- Selected target categories
+- Ingested raw complaint narratives from the dataset
+- Removed records with missing narrative fields
+- Filtered and retained target complaint categories
+
+---
 
 ### 2. Exploratory Data Analysis
 
-Performed:
+Conducted thorough EDA to understand the data before modeling:
 
-- Dataset distribution analysis
-- Complaint length analysis
-- Category-wise word frequency analysis
-- Word clouds generation
-- Sentiment distribution visualization
+| Analysis Type | Description |
+|---|---|
+| Distribution Analysis | Class balance across complaint categories |
+| Complaint Length | Token/character length distributions |
+| Word Frequency | Category-wise top terms |
+| Word Clouds | Visual frequency maps per category |
+| Sentiment Distribution | VADER polarity spread across the corpus |
+
+---
 
 ### 3. Text Cleaning
 
-Applied:
+A multi-step cleaning pipeline was applied to normalize raw complaint text:
 
-- Lowercasing
-- URL removal
-- Punctuation removal
-- Number removal
-- Stopword removal
-- Extra whitespace removal
+```
+Raw Text
+  → Lowercase conversion
+  → URL removal
+  → Punctuation stripping
+  → Number removal
+  → Stopword filtering (NLTK)
+  → Whitespace normalization
+  → Clean Text ✓
+```
+
+---
 
 ### 4. Feature Engineering
 
-Generated:
+**Vectorization Method:** TF-IDF
 
-- TF-IDF Features
-- Unigrams
-- Bigrams
+| Parameter | Value |
+|---|---|
+| `max_features` | 20,000 |
+| `ngram_range` | (1, 2) — Unigrams + Bigrams |
 
-Configuration:
-
-- max_features = 20,000
-- ngram_range = (1,2)
+---
 
 ### 5. Model Training
 
-Trained and compared:
+Three classifiers were trained and benchmarked against each other:
 
-- Multinomial Naive Bayes
-- Logistic Regression
-- Linear SVM
+| Model | Type |
+|---|---|
+| Multinomial Naive Bayes | Probabilistic baseline |
+| Logistic Regression ✅ | Selected for deployment |
+| Linear SVM | Strong linear discriminator |
+
+---
 
 ### 6. Model Evaluation
 
-Evaluated using:
+Models were evaluated using a comprehensive set of metrics:
 
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
+- **Accuracy** — Overall correctness
+- **Precision** — Positive predictive value per class
+- **Recall** — Sensitivity per class
+- **F1 Score** — Harmonic mean of precision & recall
+- **Confusion Matrix** — Visual error breakdown across categories
+
+---
 
 ### 7. Feature Interpretation
 
-Extracted:
+Post-training interpretability was extracted to understand model decisions:
 
-- Most important words per category
-- Top TF-IDF weighted terms
-- Category specific keywords
+- Most important words per complaint category
+- Top TF-IDF weighted terms globally
+- Category-specific keyword signatures
+
+---
 
 ### 8. Sentiment Analysis
 
-Implemented using:
+Sentiment scoring combines rule-based and domain-adapted approaches:
 
-- NLTK VADER
+**Base Engine:** NLTK VADER
 
-Enhanced using custom domain-specific sentiment rules.
+**Custom Financial Sentiment Rules:**
 
-Examples:
+```python
+# Negative Indicators
+negative_terms = ["fraud", "unauthorized", "scam", "denied", "unresolved"]
 
-Negative indicators:
-- fraud
-- unauthorized
-- scam
-- denied
-- unresolved
+# Positive Indicators
+positive_terms = ["approved", "refund", "resolved", "helpful"]
+```
 
-Positive indicators:
-- approved
-- refund
-- resolved
-- helpful
+---
 
+## 🏗️ System Architecture
 
-## System Architecture
+### Classification Flow
 
+```
 User Input
-↓
+    │
+    ▼
 React Frontend
-↓
+    │
+    ▼
 FastAPI Backend
-↓
+    │
+    ▼
 TF-IDF Vectorizer
-↓
+    │
+    ▼
 Logistic Regression Classifier
-↓
+    │
+    ▼
 Category Prediction
+```
 
+### Sentiment Analysis Flow
+
+```
 User Input
-↓
+    │
+    ▼
 VADER Sentiment Analyzer
-↓
+    │
+    ▼
 Custom Financial Sentiment Rules
-↓
+    │
+    ▼
 Sentiment Prediction
+```
 
+---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-### Machine Learning
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Backend | FastAPI |
+| NLP / ML | scikit-learn, NLTK |
+| Vectorization | TF-IDF |
+| Classifier | Logistic Regression |
+| Sentiment | VADER + Custom Rules |
 
-- Scikit-Learn
-- NLTK
-- Pandas
-- NumPy
-
-### Visualization
-
-- Matplotlib
-- Seaborn
-- WordCloud
-
-### Backend
-
-- FastAPI
-- Pydantic
-
-### Frontend
-
-- React
-- TypeScript
-- TailwindCSS
-- Recharts
-
-### Development
-
-- Jupyter Notebook
-- Git
-- Fedora Linux
-
-
-## Installation
-
-### Clone Repository
-
-git clone <repo-url>
-
-cd complaint-classification-system
-
-### Backend
-
-pip install -r requirements.txt
-
-uvicorn app.main:app --reload
-
-### Frontend
-
-npm install
 
 npm run dev
 
